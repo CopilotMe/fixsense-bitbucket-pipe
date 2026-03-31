@@ -1,0 +1,25 @@
+name: FixSense — AI Test Analysis
+image: fixsense/fixsense-pipe
+description: AI-powered root cause analysis for failing CI tests. Supports JUnit XML, TRX, and all major test frameworks.
+repository: https://github.com/CopilotMe/fixsense-bitbucket-pipe
+maintainer:
+  name: FixSense
+  email: sg.ace.11@gmail.com
+  website: https://fix-sense.com
+tags:
+  - testing
+  - ai
+  - analysis
+  - auto-fix
+variables:
+  - name: FIXSENSE_API_KEY
+    description: Your FixSense API key from fix-sense.com/dashboard/settings
+    required: true
+  - name: RESULTS_PATH
+    description: Glob pattern for test result files
+    default: "**/*.xml"
+    required: false
+  - name: API_URL
+    description: FixSense API endpoint (only change for self-hosted)
+    default: "https://fix-sense.com/api/v1/analyze"
+    required: false

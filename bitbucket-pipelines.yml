@@ -1,0 +1,28 @@
+image: alpine:3.19
+
+pipelines:
+  default:
+    - step:
+        name: Lint pipe.sh
+        script:
+          - apk add --no-cache bash shellcheck
+          - shellcheck pipe.sh
+    - step:
+        name: Validate pipe.yml
+        script:
+          - apk add --no-cache python3 py3-pip
+          - pip3 install --quiet PyYAML
+          - python3 -c "import yaml; yaml.safe_load(open('pipe.yml'))" && echo "pipe.yml is valid"
+
+  tags:
+    '*':
+      - step:
+          name: Build and push Docker image
+          services:
+            - docker
+          script:
+            - docker build -t fixsense/fixsense-pipe:$BITBUCKET_TAG .
+            - docker tag fixsense/fixsense-pipe:$BITBUCKET_TAG fixsense/fixsense-pipe:latest
+            - echo "$DOCKER_HUB_PASSWORD" | docker login -u "$DOCKER_HUB_USERNAME" --password-stdin
+            - docker push fixsense/fixsense-pipe:$BITBUCKET_TAG
+            - docker push fixsense/fixsense-pipe:latest
