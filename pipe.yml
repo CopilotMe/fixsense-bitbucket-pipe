@@ -1,5 +1,5 @@
 name: FixSense — AI Test Analysis
-image: fixsense/fixsense-pipe
+image: sgace11/fixsense-pipe
 description: AI-powered root cause analysis for failing CI tests. Supports JUnit XML, TRX, and all major test frameworks.
 repository: https://github.com/CopilotMe/fixsense-bitbucket-pipe
 maintainer:

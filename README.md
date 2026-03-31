@@ -18,7 +18,7 @@ pipelines:
     - step:
         name: FixSense Analysis
         script:
-          - pipe: fixsense/fixsense-pipe:0.1.0
+          - pipe: sgace11/fixsense-pipe:0.1.0
             variables:
               FIXSENSE_API_KEY: $FIXSENSE_API_KEY
               RESULTS_PATH: "test-results/**"
